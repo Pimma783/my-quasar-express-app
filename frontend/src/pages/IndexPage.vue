@@ -32,6 +32,21 @@
         </q-list>
       </q-card-section>
     </q-card>
+    <q-card class="q-mt-md">
+      <q-card-section>
+        <div class="text-h6">Docker Quick Reference</div>
+        <q-list bordered separator class="q-mt-sm">
+          <q-item v-for="item in dockerCommands" :key="item.command">
+            <q-item-section>
+              <q-item-label
+                ><code class="docker-command">{{ item.command }}</code></q-item-label
+              >
+              <q-item-label caption>{{ item.description }}</q-item-label>
+            </q-item-section>
+          </q-item>
+        </q-list>
+      </q-card-section>
+    </q-card>
   </q-page>
 </template>
 
@@ -77,4 +92,42 @@ const dockerItems = [
     detail: 'เชื่อม container ระหว่างกัน เช่น frontend คุยกับ backend ผ่าน network ของ Docker',
   },
 ]
+const dockerCommands = [
+  {
+    command: 'docker build -t my-quasar-frontend:latest -f frontend/Dockerfile ./frontend',
+    description: 'ใช้จากรากโปรเจกต์เมื่อต้องการสร้าง image ใหม่หลังแก้ไขโค้ดหน้าเว็บ',
+  },
+  {
+    command:
+      'docker run -d -p 8080:80 --name my-quasar-frontend-container my-quasar-frontend:latest',
+    description:
+      'ใช้เริ่ม container จาก image เพื่อเปิดหน้าเว็บที่ localhost:8080 โดยพอร์ตและชื่อ container ต้องว่าง',
+  },
+  {
+    command: 'docker ps',
+    description: 'ใช้ตรวจสอบ container ที่กำลังทำงาน รวมถึงสถานะและพอร์ตที่เปิดใช้งาน',
+  },
+  {
+    command: 'docker stop my-quasar-frontend-container',
+    description: 'ใช้หยุด container ที่รันด้วย docker run เพื่อคืนพอร์ต 8080 ก่อนรันด้วย Compose',
+  },
+  {
+    command: 'docker compose up -d --build',
+    description: 'ใช้จากรากโปรเจกต์เพื่อ build image และเริ่มบริการตามไฟล์ Compose ในเบื้องหลัง',
+  },
+  {
+    command: 'docker compose logs frontend',
+    description: 'ใช้ดูบันทึกของบริการ frontend เมื่อต้องการตรวจสอบการทำงานหรือหาสาเหตุที่เปิดเว็บไม่ได้',
+  },
+  {
+    command: 'docker compose down',
+    description: 'ใช้หยุดและลบ container กับเครือข่ายที่ Compose สร้าง เมื่อเลิกใช้งานโปรเจกต์',
+  },
+]
 </script>
+
+<style scoped>
+.docker-command {
+  overflow-wrap: anywhere;
+}
+</style>
